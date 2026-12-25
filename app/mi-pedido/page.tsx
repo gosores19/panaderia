@@ -23,7 +23,7 @@ function Pagar({ p, n, alInformar }: { p: PedidoCliente; n: Negocio; alInformar:
       <p className="monto">Yapea <b>{soles(p.adelanto)}</b>{n.yape_numero ? <> al <b>{celular(n.yape_numero)}</b>{n.yape_titular && <>, a nombre de {n.yape_titular}</>}</> : null}</p>
       {!n.yape_numero && <p className="nota">Aquí aparecerá el número de Yape cuando la panadería lo registre.</p>}
       {p.operacion ? <p>Avisaste tu pago con la operación <b>{p.operacion}</b>. La panadería lo revisará y te confirmará.</p> : <>
-        {p.vence_en && <p>Guardamos tu cupo hasta {momento(p.vence_en)}.</p>}
+        {p.vence_en && <p>Guardamos tu cupo hasta {momento(p.vence_en)}</p>}
         <form onSubmit={async (e) => { e.preventDefault(); setError(""); try { await alInformar(op); } catch (x: any) { setError(x.message); } }}>
           <label className="campo">Número de operación de tu Yape<input inputMode="numeric" value={op} maxLength={20} onChange={(e) => setOp(e.target.value)} /></label><button className="boton claro">Ya yapeé</button>
         </form>{error && <p className="error" role="alert">{error}</p>}</>}

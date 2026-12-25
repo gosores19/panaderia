@@ -60,7 +60,7 @@ export function Detalle({ id, cerrar }: { id: string; cerrar: () => void }) {
   const paga = n.yape_numero ? ` al ${celular(n.yape_numero)}${n.yape_titular ? ` (${n.yape_titular})` : ""}` : "";
   const texto: Partial<Record<Estado, [string, string]>> = {
     por_confirmar: ["Enviar precio y adelanto", `Hola ${p.nombre}, tu pedido ${p.codigo} para el ${fecha(p.fecha)} cuesta ${soles(p.total)}. Para confirmarlo, yapea ${soles(p.adelanto)}${paga} y envíanos la captura por aquí.`],
-    confirmado: ["Avisar que está confirmado", `Hola ${p.nombre}, recibimos tu adelanto de ${soles(p.pagado)}. Tu pedido ${p.codigo} está confirmado. Te esperamos el ${fecha(p.fecha)} a las ${hora12(p.hora)}.${s > 0 ? ` Saldo al recoger: ${soles(s)}.` : ""}`],
+    confirmado: ["Avisar que está confirmado", `Hola ${p.nombre}, recibimos tu adelanto de ${soles(p.pagado)}. Tu pedido ${p.codigo} está confirmado. Te esperamos el ${fecha(p.fecha)} a las ${hora12(p.hora)}${s > 0 ? ` Saldo al recoger: ${soles(s)}.` : ""}`],
     listo: ["Avisar que está listo", `Hola ${p.nombre}, tu pedido ${p.codigo} ya está listo. Puedes recogerlo hoy.${s > 0 ? ` Saldo: ${soles(s)}.` : ""}`],
   };
   const wa = texto[p.estado], cotiza = p.estado === "por_cotizar";
@@ -79,7 +79,7 @@ export function Detalle({ id, cerrar }: { id: string; cerrar: () => void }) {
       {p.nota && <p className="nota">Nota: {p.nota}</p>}
       {["por_cotizar", "por_confirmar"].includes(p.estado) && <p className="carga">{resumen(eseDia) ? `Ese día ya tienes ${resumen(eseDia)}.` : "Ese día no tienes otros pedidos."}</p>}
       {p.total != null && <dl className="cuentas"><div><dt>Total</dt><dd>{soles(p.total)}</dd></div>{p.pagos.map((g, i) => <div key={i}><dt>{MEDIO[g.medio]}{g.operacion && `, op. ${g.operacion}`}, {momento(g.creado_en)}</dt><dd>−{soles(g.monto)}</dd></div>)}<div className="fuerte"><dt>Saldo</dt><dd>{soles(s)}</dd></div></dl>}
-      {p.estado === "por_confirmar" && <p className="nota">{p.operacion ? <>El cliente dice que yapeó con la operación <b>{p.operacion}</b>. Búscala en tu Yape antes de confirmar.</> : p.vence_en ? `Se cancela solo si no paga hasta ${momento(p.vence_en)}.` : "Esperando el adelanto."}</p>}
+      {p.estado === "por_confirmar" && <p className="nota">{p.operacion ? <>El cliente dice que yapeó con la operación <b>{p.operacion}</b>. Búscala en tu Yape antes de confirmar.</> : p.vence_en ? `Se cancela solo si no paga hasta ${momento(p.vence_en)}` : "Esperando el adelanto."}</p>}
       {p.total != null && s > 0 && !["cancelado", "entregado"].includes(p.estado) && (
         <form className="cobrar" onSubmit={(e) => { e.preventDefault(); correr("cobrar", { monto: valor.replace(",", "."), medio }, p.estado === "por_confirmar" ? "Adelanto registrado. Pedido confirmado." : "Pago registrado"); }}>
           <label className="precio">S/<input inputMode="decimal" aria-label="Monto recibido" value={valor} onChange={(e) => setMonto(e.target.value)} /></label>
