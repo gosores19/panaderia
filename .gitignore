@@ -1,0 +1,10 @@
+node_modules
+.next
+.vercel
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+# Se generan solos con "npm run preparar"
+public/pglite
+public/sql

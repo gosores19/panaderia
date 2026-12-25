@@ -1,0 +1,29 @@
+{
+  "name": "panaderia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web con catálogo, pedidos por encargo y panel para panaderías. DaleTec.",
+  "scripts": {
+    "preparar": "node scripts/preparar.mjs",
+    "predev": "npm run preparar",
+    "dev": "next dev",
+    "prebuild": "npm run preparar",
+    "build": "next build",
+    "start": "next start",
+    "probar": "node scripts/probar-reglas.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "@fontsource-variable/playwrite-pe": "^6.0.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "typescript": "^5.9"
+  }
+}
