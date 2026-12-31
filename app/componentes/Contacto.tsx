@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Adorno, Icono } from "./Adornos";
 import { Pie } from "./Marco";
+import { Flota, Inclina, Sube, Titulo } from "./Mueve";
 import { NEGOCIO } from "@/lib/negocio";
 import type { Web } from "@/lib/tipos";
 import { useWeb } from "@/lib/useWeb";
@@ -22,18 +23,21 @@ export default function Contacto({ inicial }: { inicial: Web | null }) {
   };
   return (
     <>
-      <main className="ancho contacto">
+      <main className="ancho contacto con-flotantes">
+        <Flota className="f-brownie-contacto" src="/fotos/paginas/flota-brownie.webp" sube={120} gira={18} angulo={-12} />
+        <Flota className="f-choco-contacto" src="/fotos/paginas/flota-galleta-chocolate.webp" sube={150} gira={22} angulo={16} />
         <section className="datos">
-          <p className="rojo-suave">Estamos para ayudarte</p>
-          <Adorno />
-          <h2 className="deco rojo">Datos de contacto</h2>
+          <Sube como="p" className="rojo-suave">Estamos para ayudarte</Sube>
+          <Sube demora={0.1}><Adorno /></Sube>
+          <Titulo className="deco rojo" texto="Datos de contacto" />
           <ul>
-            <li><Icono de="lugar" /><div><strong>Dirección</strong><span>{n?.direccion ?? "Dirección por confirmar"}, {NEGOCIO.ciudad}</span></div></li>
-            <li><Icono de="reloj" /><div><strong>Horario de atención</strong><span>{n ? `De ${hora12(n.abre)} a ${hora12(n.cierra)}` : "Por confirmar"}</span></div></li>
-            <li><Icono de="chat" /><div><strong>WhatsApp</strong>{n?.whatsapp ? <a href={enlaceWhatsApp(n.whatsapp, "Hola, les escribo desde la web.")} target="_blank" rel="noreferrer">{celular(n.whatsapp)}</a> : <span>Número por confirmar</span>}</div></li>
-            <li><Icono de="bolsa" /><div><strong>¿Ya hiciste un pedido?</strong><Link href="/mi-pedido">Consulta cómo va</Link></div></li>
+            <Sube como="li" demora={0.1}><Icono de="lugar" /><div><strong>Dirección</strong><span>{n?.direccion ?? "Dirección por confirmar"}, {NEGOCIO.ciudad}</span></div></Sube>
+            <Sube como="li" demora={0.2}><Icono de="reloj" /><div><strong>Horario de atención</strong><span>{n ? `De ${hora12(n.abre)} a ${hora12(n.cierra)}` : "Por confirmar"}</span></div></Sube>
+            <Sube como="li" demora={0.3}><Icono de="chat" /><div><strong>WhatsApp</strong>{n?.whatsapp ? <a href={enlaceWhatsApp(n.whatsapp, "Hola, les escribo desde la web.")} target="_blank" rel="noreferrer">{celular(n.whatsapp)}</a> : <span>Número por confirmar</span>}</div></Sube>
+            <Sube como="li" demora={0.4}><Icono de="bolsa" /><div><strong>¿Ya hiciste un pedido?</strong><Link href="/mi-pedido">Consulta cómo va</Link></div></Sube>
           </ul>
         </section>
+        <Inclina>
         <form className="formulario" onSubmit={enviar}>
           <h2>Escríbenos</h2>
           <p>Al enviar se abre WhatsApp con tu mensaje listo.</p>
@@ -43,6 +47,7 @@ export default function Contacto({ inicial }: { inicial: Web | null }) {
           {error && <p className="error" role="alert">{error}</p>}
           <button className="boton redondo grande">Enviar por WhatsApp</button>
         </form>
+        </Inclina>
       </main>
       <Pie negocio={n} />
     </>

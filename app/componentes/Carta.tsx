@@ -5,6 +5,8 @@ import { Adorno, Espiga } from "./Adornos";
 import Elegir from "./Elegir";
 import Foto from "./Foto";
 import { Pie } from "./Marco";
+import { Flota, Inclina, Paralaje, Sube, Titulo } from "./Mueve";
+import { motion } from "motion/react";
 import type { Categoria, Producto, Tipo, Web } from "@/lib/tipos";
 import { useWeb } from "@/lib/useWeb";
 import { soles } from "@/lib/util";
@@ -29,10 +31,10 @@ function tamanos(p: Producto) {
 function Lista({ c, abrir }: { c: Categoria; abrir: (p: Producto, t: Tipo) => void }) {
   return (
     <section className="carta-grupo" id={ancla(c)}>
-      <h3 className="deco">{c.nombre}</h3>
-      {c.descripcion && <p className="carta-nota">{c.descripcion}</p>}
+      <Titulo como="h3" className="deco" texto={c.nombre} />
+      {c.descripcion && <Sube como="p" className="carta-nota" demora={0.2}>{c.descripcion}</Sube>}
       <ul className="carta">
-        {c.productos.map((p) => {
+        {c.productos.map((p, i) => {
           const { valor, desde } = precio(p, c.tipo), contenido = (
             <>
               <Foto clave={p.clave} nombre={p.nombre} tipo={c.tipo} corta />
@@ -43,7 +45,7 @@ function Lista({ c, abrir }: { c: Categoria; abrir: (p: Producto, t: Tipo) => vo
               </span>
             </>
           );
-          return <li key={p.id}>{c.tipo === "vitrina" ? <div className="carta-item">{contenido}</div> : <button className="carta-item" onClick={() => abrir(p, c.tipo)} aria-label={`${p.nombre}, ${desde ? "desde " : ""}${valor}. Elegir tamaño`}>{contenido}</button>}</li>;
+          return <motion.li key={p.id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.6, delay: (i % 2) * 0.12, ease: [0.22, 0.75, 0.2, 1] }}>{c.tipo === "vitrina" ? <div className="carta-item">{contenido}</div> : <button className="carta-item" onClick={() => abrir(p, c.tipo)} aria-label={`${p.nombre}, ${desde ? "desde " : ""}${valor}. Elegir tamaño`}>{contenido}</button>}</motion.li>;
         })}
       </ul>
     </section>
@@ -60,21 +62,24 @@ export default function Carta({ inicial }: { inicial: Web | null }) {
   const dulces = encargos.find((c) => c.tipo === "bocadito");
   return (
     <>
-      <main>
+      <main className="con-flotantes">
         <section className="ancho carta-intro">
-          <p className="rojo-suave">Hecho cada día en Huancayo</p>
-          <h2 className="deco">Lo que sale de nuestro horno</h2>
-          <p>Toca un producto para elegir el tamaño, el sabor y la dedicatoria. Las tortas se piden con {n.horas_tortas} horas de anticipación y los bocaditos con {n.horas_bocaditos}.</p>
+          <Flota className="f-brownie-intro" src="/fotos/paginas/flota-brownie.webp" sube={110} gira={18} angulo={-8} />
+          <Flota className="f-flor-intro" src="/fotos/paginas/flota-galleta-flor.webp" sube={170} gira={22} angulo={12} />
+          <Sube como="p" className="rojo-suave">Hecho cada día en Huancayo</Sube>
+          <Titulo className="deco" texto="Lo que sale de nuestro horno" />
+          <Sube como="p" demora={0.25}>Toca un producto para elegir el tamaño, el sabor y la dedicatoria. Las tortas se piden con {n.horas_tortas} horas de anticipación y los bocaditos con {n.horas_bocaditos}.</Sube>
         </section>
         <div className="ancho">{encargos.map((c) => <Lista key={c.id} c={c} abrir={abrir} />)}</div>
 
         <section className="franja">
-          <img src="/fotos/paginas/mesa-bocaditos.jpg" alt="Mesa de bocaditos dulces y salados en bandejas blancas, decorada con tul turquesa" loading="lazy" />
+          <Flota className="f-choco-franja" src="/fotos/paginas/flota-galleta-chocolate.webp" sube={120} gira={20} angulo={-14} />
+          <Paralaje className="franja-foto" src="/fotos/paginas/mesa-bocaditos.jpg" alt="Mesa de bocaditos dulces y salados en bandejas blancas, decorada con tul turquesa" />
           <div>
-            <p className="rojo-suave">Para tus eventos</p>
-            <h2 className="deco">Mesas de bocaditos que se acaban primero</h2>
-            <p>Por medio ciento o ciento de cada bocadito, listos para servir en cumpleaños, bautizos y reuniones.</p>
-            {dulces && <a className="boton redondo" href={`#${ancla(dulces)}`}>Elegir bocaditos</a>}
+            <Sube como="p" className="rojo-suave">Para tus eventos</Sube>
+            <Titulo className="deco" texto="Mesas de bocaditos que se acaban primero" />
+            <Sube como="p" demora={0.2}>Por medio ciento o ciento de cada bocadito, listos para servir en cumpleaños, bautizos y reuniones.</Sube>
+            {dulces && <Sube demora={0.35}><a className="boton redondo" href={`#${ancla(dulces)}`}>Elegir bocaditos</a></Sube>}
           </div>
         </section>
 
@@ -82,14 +87,14 @@ export default function Carta({ inicial }: { inicial: Web | null }) {
 
         {brownie && (
           <section className="ancho regalo">
-            <img src="/fotos/paginas/brownie-dedicatoria.jpg" alt="Brownie decorado en su caja, con un mensaje escrito a mano en la tapa" loading="lazy" />
+            <Inclina className="regalo-foto"><Flota className="f-flor-regalo" src="/fotos/paginas/flota-galleta-flor.webp" sube={90} gira={16} angulo={-18} /><img className="foto-regalo" src="/fotos/paginas/brownie-dedicatoria.jpg" alt="Brownie decorado en su caja, con un mensaje escrito a mano en la tapa" loading="lazy" /></Inclina>
             <div>
-              <Espiga />
-              <p className="rojo-suave">Para regalar</p>
-              <h2 className="deco">Un brownie con tu mensaje en la tapa</h2>
-              <p>{brownie.p.descripcion} Lo escribimos a mano, con plumón y resaltador.</p>
-              <Adorno />
-              <button className="boton redondo" onClick={() => abrir(brownie.p, brownie.tipo)}>Pedir con dedicatoria</button>
+              <Sube><Espiga /></Sube>
+              <Sube como="p" className="rojo-suave" demora={0.1}>Para regalar</Sube>
+              <Titulo className="deco" texto="Un brownie con tu mensaje en la tapa" />
+              <Sube como="p" demora={0.2}>{brownie.p.descripcion} Lo escribimos a mano, con plumón y resaltador.</Sube>
+              <Sube demora={0.3}><Adorno /></Sube>
+              <Sube demora={0.4}><button className="boton redondo" onClick={() => abrir(brownie.p, brownie.tipo)}>Pedir con dedicatoria</button></Sube>
             </div>
           </section>
         )}

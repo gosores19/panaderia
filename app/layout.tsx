@@ -5,6 +5,7 @@ import "@fontsource-variable/grenze-gotisch";
 import "./globals.css";
 import { NEGOCIO } from "@/lib/negocio";
 import { Carrito } from "@/lib/carrito";
+import { Movimiento } from "./componentes/Mueve";
 
 export const metadata: Metadata = {
   title: `${NEGOCIO.completo}, ${NEGOCIO.ciudad}`,
@@ -14,5 +15,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#b3131c", width: "device-width", initialScale: 1 };
 
 export default function Raiz({ children }: { children: React.ReactNode }) {
-  return <html lang="es-PE"><body><Carrito>{children}</Carrito></body></html>;
+  return <html lang="es-PE"><body><Movimiento><Carrito>{children}</Carrito></Movimiento></body></html>;
 }
