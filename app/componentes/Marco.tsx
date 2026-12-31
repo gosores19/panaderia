@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCarrito } from "@/lib/carrito";
 import { esDemo, HAY_SUPABASE, usarDemo } from "@/lib/datos";
@@ -18,16 +19,19 @@ export function AvisoMuestra() {
   );
 }
 
-export function Cabecera({ muestra = true }: { muestra?: boolean }) {
-  const { items } = useCarrito();
+export const SECCIONES = [["/", "Inicio"], ["/productos", "Productos"], ["/historia", "Historia"], ["/contacto", "Contacto"]] as const;
+
+// sobreFoto: la cabecera va transparente encima de la foto de portada (páginas internas)
+export function Cabecera({ muestra = true, sobreFoto = false }: { muestra?: boolean; sobreFoto?: boolean }) {
+  const { items } = useCarrito(), ruta = usePathname();
   return (
     <>
       {muestra && <AvisoMuestra />}
-      <header className="cabecera">
+      <header className={`cabecera${sobreFoto ? " sobre-foto" : ""}`}>
         <div className="ancho">
           <Link href="/" className="marca"><img src="/logo.webp" width={368} height={295} alt={NEGOCIO.completo} /></Link>
           <nav aria-label="Secciones">
-            <Link href="/#tortas">Tortas</Link><Link href="/#bocaditos">Bocaditos</Link><Link href="/#panes">Panes</Link><Link href="/mi-pedido">Mi pedido</Link>
+            {SECCIONES.map(([h, t]) => <Link key={h} href={h} aria-current={ruta === h ? "page" : undefined}>{t}</Link>)}
           </nav>
           <Link href="/pedido" className="boton ver-pedido">{items.length ? `Ver pedido (${items.length})` : "Ver pedido"}<span className="oculto">{plural(items.length, "producto", "productos")}</span></Link>
         </div>
@@ -46,6 +50,7 @@ export function Pie({ negocio }: { negocio: Negocio | null }) {
           {negocio && <p>Recojo de {hora12(negocio.abre)} a {hora12(negocio.cierra)}</p>}
         </div>
         <ul>
+          {SECCIONES.slice(1).map(([h, t]) => <li key={h}><Link href={h}>{t}</Link></li>)}
           <li><Link href="/mi-pedido">Consultar mi pedido</Link></li>
           <li><Link href="/panel">Panel de la panadería</Link></li>
         </ul>

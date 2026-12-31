@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/gabarito";
 import "@fontsource-variable/playwrite-pe";
+import "@fontsource-variable/grenze-gotisch";
 import "./globals.css";
 import { NEGOCIO } from "@/lib/negocio";
 import { Carrito } from "@/lib/carrito";

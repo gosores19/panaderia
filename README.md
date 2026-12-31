@@ -4,7 +4,10 @@ Sistema de DaleTec para panaderías y pastelerías pequeñas. Primer caso: Adria
 
 | Dirección | Qué es |
 |---|---|
-| `/` | Web con catálogo: tortas, bocaditos y panes del día |
+| `/` | Inicio, con catálogo: tortas, bocaditos y panes del día |
+| `/productos` | Carta completa en dos columnas, con precios |
+| `/historia` | Historia de la panadería, galería y mosaico de fotos |
+| `/contacto` | Datos de contacto y formulario que abre WhatsApp |
 | `/pedido` | El cliente elige día, hora y envía su pedido |
 | `/mi-pedido` | Consulta con código y los últimos 4 dígitos del celular |
 | `/panel` | Panel de la panadería. Pide correo y contraseña |
@@ -17,7 +20,9 @@ Sistema de DaleTec para panaderías y pastelerías pequeñas. Primer caso: Adria
 - **Ajustes**: WhatsApp, Yape, dirección, horario, reglas y feriados (solo el dueño).
 
 ## Fotos
-Van en `public/fotos` con el nombre del producto. La lista está en `public/fotos/LEEME.md`.
+- **Productos:** van en `public/fotos` con el nombre del producto. La lista está en `public/fotos/LEEME.md`.
+- **Páginas:** las de Productos, Historia y Contacto están en `public/fotos/paginas` (`mesa-bocaditos.jpg`, `brownie-dedicatoria.jpg`, `brownie-cerca.jpg`, `galletas.jpg`). Para cambiar una, reemplaza el archivo con el mismo nombre.
+- En Historia hay dos espacios rayados para fotos del local y del equipo: cambia `FotoPendiente` por una `<img>` en `app/historia/page.tsx`.
 
 ## Correrlo en tu PC
 1. Instala Node.js 20 o superior.
@@ -52,7 +57,7 @@ Roles: `dueno` y `personal` (no cambia precios ni ajustes).
 
 ## Antes de abrirla al público
 1. Autorización del dueño para usar su nombre y logo.
-2. Precios, productos y horario reales en el panel. WhatsApp, Yape y dirección en Ajustes.
+2. Precios, productos y horario reales en el panel. **El texto de Historia es de muestra:** reemplazarlo por la historia real que cuente el dueño. WhatsApp, Yape y dirección en Ajustes.
 3. `update panaderia.negocios set muestra = false where slug = 'adrianito';` quita el aviso de muestra.
 4. Quitar `robots: { index: false }` de `app/layout.tsx` para que aparezca en Google.
 5. Respaldo diario de la base: el plan gratis de Supabase no incluye copias.
