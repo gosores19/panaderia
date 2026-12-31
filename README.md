@@ -4,7 +4,7 @@ Sistema de DaleTec para panaderías y pastelerías pequeñas. Primer caso: Adria
 
 | Dirección | Qué es |
 |---|---|
-| `/` | Inicio, con catálogo: tortas, bocaditos y panes del día |
+| `/` | Inicio: portada con una torta que flota al centro y gira en 3D con el mouse, el dedo o al bajar; luego el catálogo de tortas, bocaditos y panes del día |
 | `/productos` | Carta completa en dos columnas, con precios |
 | `/historia` | Historia de la panadería, galería y mosaico de fotos |
 | `/contacto` | Datos de contacto y formulario que abre WhatsApp |
@@ -22,6 +22,7 @@ Sistema de DaleTec para panaderías y pastelerías pequeñas. Primer caso: Adria
 ## Fotos
 - **Productos:** van en `public/fotos` con el nombre del producto. La lista está en `public/fotos/LEEME.md`.
 - **Páginas:** las de Productos, Historia y Contacto están en `public/fotos/paginas` (`mesa-bocaditos.jpg`, `brownie-dedicatoria.jpg`, `brownie-cerca.jpg`, `galletas.jpg`). Para cambiar una, reemplaza el archivo con el mismo nombre.
+- **Portada de Inicio:** `public/fotos/paginas/portada.webp`, un recorte con fondo transparente (hoy, el brownie decorado de Adrianito). Para poner otra torta, reemplaza ese archivo por un PNG o WEBP sin fondo y actualiza su ancho, alto y descripción en `PORTADA`, al inicio de `app/componentes/PortadaTorta.tsx`. Usa solo fotos propias o con licencia: no fotos con marca de agua de bancos de imágenes.
 - En Historia hay dos espacios rayados para fotos del local y del equipo: cambia `FotoPendiente` por una `<img>` en `app/historia/page.tsx`.
 
 ## Correrlo en tu PC
