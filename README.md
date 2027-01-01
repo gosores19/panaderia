@@ -22,6 +22,7 @@ Sistema de DaleTec para panaderías y pastelerías pequeñas. Primer caso: Adria
 ## Fotos
 - **Productos:** van en `public/fotos` con el nombre del producto. La lista está en `public/fotos/LEEME.md`.
 - **Páginas:** las de Productos, Historia y Contacto están en `public/fotos/paginas` (`mesa-bocaditos.jpg`, `brownie-dedicatoria.jpg`, `brownie-cerca.jpg`, `galletas.jpg`). Para cambiar una, reemplaza el archivo con el mismo nombre.
+- **Bocaditos (solo en Productos):** `public/fotos/bocaditos`, 12 fotos que pasó Gabriel. Salen en la galería "Así salen nuestras bandejas" y en los productos de la carta que coinciden (lista `FOTOS_CARTA` en `app/componentes/Bandejas.tsx`). Inicio no las usa todavía.
 - **Portada de Inicio:** `public/fotos/paginas/portada.webp`, un recorte con fondo transparente (hoy, el brownie decorado de Adrianito). Para poner otra torta, reemplaza ese archivo por un PNG o WEBP sin fondo y actualiza su ancho, alto y descripción en `PORTADA`, al inicio de `app/componentes/PortadaTorta.tsx`. Usa solo fotos propias o con licencia: no fotos con marca de agua de bancos de imágenes.
 - En Historia hay dos espacios rayados para fotos del local y del equipo: cambia `FotoPendiente` por una `<img>` en `app/historia/page.tsx`.
 

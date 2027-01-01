@@ -22,11 +22,11 @@ const ETIQUETAS = { h1: motion.h1, h2: motion.h2, h3: motion.h3 };
 const CAJAS = { div: motion.div, p: motion.p, li: motion.li };
 
 /** Título que entra palabra por palabra, girando desde atrás hacia quien lee. */
-export function Titulo({ texto, como = "h2", className = "", alCargar = false }: { texto: string; como?: keyof typeof ETIQUETAS; className?: string; alCargar?: boolean }) {
+export function Titulo({ texto, como = "h2", className = "", alCargar = false, id }: { texto: string; como?: keyof typeof ETIQUETAS; className?: string; alCargar?: boolean; id?: string }) {
   const E = ETIQUETAS[como];
   const cuando = alCargar ? { animate: "dentro" } : { whileInView: "dentro", viewport: { once: true, amount: 0.6 } };
   return (
-    <E className={className} initial="fuera" {...cuando} variants={{ fuera: {}, dentro: { transition: { staggerChildren: 0.09, delayChildren: alCargar ? 0.2 : 0 } } }}>
+    <E id={id} className={className} initial="fuera" {...cuando} variants={{ fuera: {}, dentro: { transition: { staggerChildren: 0.09, delayChildren: alCargar ? 0.2 : 0 } } }}>
       <span className="oculto">{texto}</span>
       {texto.split(" ").map((t, i) => (
         <span key={i} aria-hidden="true">

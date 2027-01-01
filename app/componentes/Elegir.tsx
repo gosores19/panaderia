@@ -16,7 +16,7 @@ export function Cantidad({ valor, cambiar, max = 50, nombre }: { valor: number; 
   );
 }
 
-export default function Elegir({ p, tipo, cerrar, agregado }: { p: Producto; tipo: Tipo; cerrar: () => void; agregado: (n: string) => void }) {
+export default function Elegir({ p, tipo, cerrar, agregado, fotoProducto }: { p: Producto; tipo: Tipo; cerrar: () => void; agregado: (n: string) => void; fotoProducto?: string }) {
   const { agregar, dedicatoria } = useCarrito(), d = useRef<HTMLDialogElement>(null);
   const [v, setV] = useState(p.variantes[0]), [sabor, setSabor] = useState(""), [n, setN] = useState(1), [ded, setDed] = useState(tipo === "torta" ? dedicatoria : ""), [det, setDet] = useState("");
   const [foto, setFoto] = useState<string | null>(null), [error, setError] = useState("");
@@ -30,7 +30,7 @@ export default function Elegir({ p, tipo, cerrar, agregado }: { p: Producto; tip
   return (
     <dialog ref={d} className="hoja" aria-labelledby="titulo-elegir" onClose={cerrar} onClick={(e) => { if (e.target === d.current) d.current?.close(); }}>
       <form onSubmit={(e) => { e.preventDefault(); poner(); }}>
-        <div className="hoja-cab"><Foto clave={p.clave} nombre={p.nombre} tipo={tipo} corta /><div><h2 id="titulo-elegir">{p.nombre}</h2><p>{p.descripcion}</p></div><button type="button" className="cerrar" aria-label="Cerrar" onClick={() => d.current?.close()}>×</button></div>
+        <div className="hoja-cab"><Foto clave={p.clave} nombre={p.nombre} tipo={tipo} foto={fotoProducto} corta /><div><h2 id="titulo-elegir">{p.nombre}</h2><p>{p.descripcion}</p></div><button type="button" className="cerrar" aria-label="Cerrar" onClick={() => d.current?.close()}>×</button></div>
         <div className="hoja-cuerpo">
           <fieldset><legend>Tamaño</legend><div className="opciones">{p.variantes.map((x) => <label key={x.id}><input type="radio" name="tam" checked={v.id === x.id} onChange={() => setV(x)} /><span>{x.nombre}{!p.a_cotizar && <b>{soles(x.precio)}</b>}</span></label>)}</div></fieldset>
           {p.sabores.length > 0 && <fieldset><legend>Sabor</legend><div className="opciones">{p.sabores.map((x) => <label key={x}><input type="radio" name="sabor" checked={sabor === x} onChange={() => { setSabor(x); setError(""); }} /><span>{x}</span></label>)}</div></fieldset>}

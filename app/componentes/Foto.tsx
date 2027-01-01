@@ -6,9 +6,9 @@ const DIBUJO: Record<Tipo, React.ReactNode> = {
   bocadito: <><path d="M6 48h52l-5 8H11z" /><path d="M10 48a8 8 0 0 1 16 0M24 48a8 8 0 0 1 16 0M38 48a8 8 0 0 1 16 0M17 41a8 8 0 0 1 16 0M31 41a8 8 0 0 1 16 0" /></>,
   vitrina: <><path d="M8 40c0-12 11-20 24-20s24 8 24 20c0 5-4 8-9 8H17c-5 0-9-3-9-8z" /><path d="M20 26l6 10M30 23l6 11M41 24l5 9" /></>,
 };
-// Muestra public/fotos/<clave>.jpg si existe. Si no, deja reservado el espacio.
-export default function Foto({ clave, nombre, tipo, corta }: { clave: string; nombre: string; tipo: Tipo; corta?: boolean }) {
-  const src = (fotos as Record<string, string>)[clave];
+// Muestra la foto que le pasen o public/fotos/<clave>.jpg si existe. Si no, deja reservado el espacio.
+export default function Foto({ clave, nombre, tipo, corta, foto }: { clave: string; nombre: string; tipo: Tipo; corta?: boolean; foto?: string }) {
+  const src = foto ?? (fotos as Record<string, string>)[clave];
   return (
     <span className={`foto${src ? "" : " vacia"}`}>
       {src ? <img src={src} alt={nombre} loading="lazy" /> : <><svg viewBox="0 0 64 64" aria-hidden="true">{DIBUJO[tipo]}</svg>{!corta && <small>Aquí va la foto</small>}</>}

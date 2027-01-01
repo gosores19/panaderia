@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Adorno, Espiga } from "./Adornos";
+import Bandejas, { FOTOS_CARTA } from "./Bandejas";
 import Elegir from "./Elegir";
 import Foto from "./Foto";
 import { Pie } from "./Marco";
@@ -37,7 +38,7 @@ function Lista({ c, abrir }: { c: Categoria; abrir: (p: Producto, t: Tipo) => vo
         {c.productos.map((p, i) => {
           const { valor, desde } = precio(p, c.tipo), contenido = (
             <>
-              <Foto clave={p.clave} nombre={p.nombre} tipo={c.tipo} corta />
+              <Foto clave={p.clave} nombre={p.nombre} tipo={c.tipo} foto={FOTOS_CARTA[p.clave]} corta />
               <span className="carta-texto">
                 <span className="carta-linea"><strong>{p.nombre}</strong><i aria-hidden="true" /><b>{desde && <small>desde </small>}{valor}</b></span>
                 {p.descripcion && <small>{p.descripcion}</small>}
@@ -83,6 +84,8 @@ export default function Carta({ inicial }: { inicial: Web | null }) {
           </div>
         </section>
 
+        <Bandejas />
+
         <div className="ancho">{panes.map((c) => <Lista key={c.id} c={c} abrir={abrir} />)}</div>
 
         {brownie && (
@@ -100,7 +103,7 @@ export default function Carta({ inicial }: { inicial: Web | null }) {
         )}
       </main>
       <Pie negocio={n} />
-      {abierto && <Elegir key={abierto.p.id} {...abierto} cerrar={() => setAbierto(null)} agregado={(x) => { setAbierto(null); setAviso(x); }} />}
+      {abierto && <Elegir key={abierto.p.id} {...abierto} fotoProducto={FOTOS_CARTA[abierto.p.clave]} cerrar={() => setAbierto(null)} agregado={(x) => { setAbierto(null); setAviso(x); }} />}
       <div className="tostada" role="status" data-ver={Boolean(aviso)}>{aviso && <><span>{aviso} está en tu pedido</span><Link href="/pedido">Ver pedido</Link></>}</div>
     </>
   );
