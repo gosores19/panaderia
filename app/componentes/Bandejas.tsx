@@ -7,22 +7,23 @@ type Bandeja = { src: string; nombre: string; alt: string };
 const B = (archivo: string, nombre: string, alt: string): Bandeja => ({ src: `/fotos/bocaditos/${archivo}.webp`, nombre, alt });
 
 // Fotos de bocaditos que pasó Gabriel (public/fotos/bocaditos). Por ahora solo se muestran en Productos.
+// Los nombres vienen de la lista de productos de Panes.docx; los tres sin nombre ahí llevan el del archivo.
 export const BANDEJAS: Bandeja[][] = [
   [
     B("tartaletas-merengue", "Tartaletas de merengue", "Bandeja rectangular llena de tartaletas con merengue en pirotines"),
-    B("triples", "Sándwiches triples", "Fuente con mini sándwiches triples de pan blanco"),
-    B("alfajores-corazon", "Alfajores de corazón", "Fuente con alfajores en forma de corazón espolvoreados con azúcar en polvo"),
+    B("triples", "Mini triples", "Fuente con mini sándwiches triples de pan blanco"),
+    B("alfajores-corazon", "Mini alfajores de corazón", "Fuente con alfajores en forma de corazón espolvoreados con azúcar en polvo"),
     B("mini-hamburguesas", "Mini hamburguesas", "Fuente con mini hamburguesas con lechuga y papitas al hilo, sujetas con palitos"),
-    B("alfajores", "Alfajores redondos", "Fuente con alfajores redondos rellenos y cubiertos de azúcar en polvo"),
-    B("tartaletas-maracuya", "Tartaletas de maracuyá", "Fuente con tartaletas de maracuyá con pepitas, en pirotines"),
+    B("alfajores", "Mini alfajores", "Fuente con alfajores redondos rellenos y cubiertos de azúcar en polvo"),
+    B("tartaletas-maracuya", "Mini pie de maracuyá", "Fuente con tartaletas de maracuyá con pepitas, en pirotines"),
   ],
   [
-    B("empanaditas", "Empanaditas", "Bandeja con empanaditas doradas al horno"),
-    B("galletas-mermelada", "Galletas de corazón con mermelada", "Fuente con galletas rellenas con un corazón de mermelada roja"),
+    B("empanaditas", "Mini empanadas", "Bandeja con empanaditas doradas al horno"),
+    B("galletas-mermelada", "Niditos de fresa", "Fuente con galletas rellenas con un corazón de mermelada roja"),
     B("bocaditos-horneados", "Bocaditos horneados", "Bandeja con bocaditos de masa horneados, dorados y en filas"),
-    B("tartaletas-maracuya-bandeja", "Tartaletas de maracuyá en bandeja", "Bandeja rectangular con tartaletas de maracuyá ordenadas en filas"),
-    B("panecillos-rellenos", "Panecillos rellenos", "Fuente con panecillos rellenos con lechuga"),
-    B("bocaditos-alargados", "Bocaditos alargados", "Fuente con bocaditos alargados de masa dorada con hierbas encima"),
+    B("tartaletas-maracuya-bandeja", "Mini pie de maracuyá en bandeja", "Bandeja rectangular con tartaletas de maracuyá ordenadas en filas"),
+    B("panecillos-rellenos", "Petipanes con pollo", "Fuente con petipanes rellenos con pollo y lechuga"),
+    B("bocaditos-alargados", "Enrolladitos de hot dog", "Fuente con enrolladitos de hot dog en masa dorada con hierbas encima"),
   ],
 ];
 
@@ -34,6 +35,7 @@ export const FOTOS_CARTA: Record<string, string> = {
   empanaditas: "/fotos/bocaditos/empanaditas.webp",
   triples: "/fotos/bocaditos/triples.webp",
   petipanes: "/fotos/bocaditos/panecillos-rellenos.webp",
+  enrolladitos: "/fotos/bocaditos/bocaditos-alargados.webp",
 };
 
 function Fila({ fila, p, haciaLaDerecha, quieto }: { fila: Bandeja[]; p: MotionValue<number>; haciaLaDerecha: boolean; quieto: boolean }) {
